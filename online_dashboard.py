@@ -1,5 +1,4 @@
 
-
 import streamlit as st
 import requests
 import pandas as pd
@@ -61,9 +60,8 @@ try:
 
     # Find valid sensor readings
     valid_data = df.dropna(
-    subset=["field1", "field2", "field3"],
-    how="any"
-)
+        subset=["field1", "field2", "field3"]
+    )
 
     if valid_data.empty:
         st.warning("No complete sensor readings received yet.")
