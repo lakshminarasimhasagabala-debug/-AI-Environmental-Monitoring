@@ -49,6 +49,10 @@ try:
         st.warning("No sensor readings available yet.")
     else:
         df = pd.DataFrame(feeds)
+        # Ensure all four sensor fields exist
+for field in ["field1", "field2", "field3", "field4"]:
+    if field not in df.columns:
+        df[field] = pd.NA
 
         df["created_at"] = pd.to_datetime(
             df["created_at"],
@@ -61,9 +65,18 @@ try:
                 errors="coerce"
             )
 
-        latest = df.dropna(
-            subset=["field1", "field2", "field3"]
-        ).iloc[-1]
+        valid_data = df.dropna(
+    subset=["field1", "field2", "field3"]
+)
+
+if valid_data.empty:
+    st.warning(
+        "No complete sensor readings received. "
+        "Please check the ThingSpeak channel and API key."
+    )
+    st.stop()
+
+latest = valid_data.iloc[-1]
 
         col1, col2, col3 = st.columns(3)
 
